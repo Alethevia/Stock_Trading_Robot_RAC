@@ -2,7 +2,10 @@
 市场数据获取模块
 支持akshare和yfinance数据源
 """
-import akshare as ak
+try:
+    import akshare as ak
+except ImportError:
+    ak = None
 import pandas as pd
 import numpy as np
 from typing import Dict, List, Any, Optional
@@ -22,6 +25,8 @@ class MarketDataProvider:
             source: 数据源 (akshare, yfinance)
             cache_enabled: 是否启用缓存
         """
+        if source == "akshare" and ak is None:
+            raise ImportError("Install akshare to use the A-share provider; yfinance can be selected without it")
         self.source = source
         self.cache_enabled = cache_enabled
         self._cache = {}

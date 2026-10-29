@@ -28,7 +28,7 @@ numpy==1.26.3
 ta-lib==0.4.28
 
 # MT5外汇交易
-MetaTrader5==5.0.45  # MT5 Python集成
+MetaTrader5>=5.0.45; sys_platform == "win32"
 pytz==2024.1  # 时区处理
 
 # 数据存储

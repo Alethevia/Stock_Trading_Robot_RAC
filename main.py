@@ -43,7 +43,7 @@ class TradingSystem:
         log_config = self.config.get('logging', {})
         setup_logger(
             log_level=log_config.get('level', 'INFO'),
-            log_file=log_config.get('output.file_path'),
+            log_file=log_config.get('output', {}).get('file_path'),
             rotation=log_config.get('rotation', '1 day'),
             retention=log_config.get('retention', '30 days'),
             format_type=log_config.get('format', 'text')
@@ -119,11 +119,11 @@ class TradingSystem:
         risk_config = self.config.get('risk_management', {})
         self.risk_manager = RiskManager(
             initial_capital=1000000,  # 默认100万
-            max_total_position=risk_config.get('limits.max_total_position', 0.8),
-            max_single_position=risk_config.get('limits.max_single_position', 0.1),
-            stop_loss_pct=risk_config.get('stop_loss.percentage', 0.05),
-            stop_profit_pct=risk_config.get('stop_profit.percentage', 0.15),
-            max_daily_trades=risk_config.get('limits.max_daily_trades', 20)
+            max_total_position=risk_config.get('limits', {}).get('max_total_position', 0.8),
+            max_single_position=risk_config.get('limits', {}).get('max_single_position', 0.1),
+            stop_loss_pct=risk_config.get('stop_loss', {}).get('percentage', 0.05),
+            stop_profit_pct=risk_config.get('stop_profit', {}).get('percentage', 0.15),
+            max_daily_trades=risk_config.get('limits', {}).get('max_daily_trades', 20)
         )
 
         # 仓位管理器

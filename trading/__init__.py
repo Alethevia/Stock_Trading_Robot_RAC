@@ -1,7 +1,7 @@
 """
 交易模块
 """
-from .executor import TradeExecutor, Order, OrderStatus
+from .executor import TradeExecutor, Order, OrderStatus, OrderSide, OrderType
 from .risk_manager import RiskManager
 from .position_manager import PositionManager
 
