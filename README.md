@@ -1,14 +1,28 @@
-# Multi-agent trading simulation experiments
+# Multi-agent trading simulation
 
-A collection of heuristic agent, data-provider, risk-control and simulated execution experiments. “Retail”, “institutional” and “expert” names identify software roles; they are not observations of real investors or evidence of expert-level intelligence. There is no verified 30% annual-return target or profitable configuration.
+This Python project explores how heuristic agents, data providers and risk checks interact in a simulated trading system. The names “retail”, “institutional” and “expert” describe roles in the code. They do not establish how real investors behave.
 
-## Offline core
+[Core dependencies](requirements-core.txt) · [Tests](tests) · [Validation notes](AUDIT.md)
+
+## Run the offline check
+
+From the repository root, use a fresh Python environment. The recorded run used Python 3.12 on Linux.
 
 ```bash
 python -m pip install -r requirements-core.txt
 python -m pytest tests -q
 ```
 
-`config.yaml` defaults to an A-share provider; using it requires `akshare`. `requirements.txt` contains the broader optional integrations. MetaTrader5 is Windows-only. Market downloads and broker integrations need their external services and were not validated by the offline checks.
+## What was verified
 
-The audit fixes exported order types used by `main.py` and nested configuration lookups that silently ignored selected risk limits. Simulation checks do not establish live execution correctness. No live broker orders were submitted. See [AUDIT.md](AUDIT.md).
+The [October 2026 audit](AUDIT.md) records one passing offline regression test. It also documents two fixes to the order types imported by `main.py` and the way nested risk settings are read. The previous configuration lookup could silently ignore selected limits.
+
+## Optional integrations
+
+| Component | Dependency or limitation |
+| --- | --- |
+| Default A-share data provider in `config.yaml` | Requires `akshare` |
+| Additional providers and broker adapters | See [requirements.txt](requirements.txt). Some require external services. |
+| MetaTrader 5 | Windows only |
+
+The offline check did not validate market downloads, broker integrations or live order execution. No live orders were placed during the audit. The project has no verified annual return target or demonstrated profitable configuration.
